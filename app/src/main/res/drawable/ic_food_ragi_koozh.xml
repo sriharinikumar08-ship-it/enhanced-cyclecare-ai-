@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Plate & Bowl Shadow -->
+    <path
+        android:fillColor="#FAF5FF"
+        android:strokeColor="#C4B5FD"
+        android:strokeWidth="2"
+        android:pathData="M8,36 C8,48 19,56 32,56 C45,56 56,48 56,36 C56,26 45,20 32,20 C19,20 8,26 8,36 Z" />
+    <!-- Clay Bowl -->
+    <path
+        android:fillColor="#9A3412"
+        android:strokeColor="#7C2D12"
+        android:strokeWidth="1.5"
+        android:pathData="M14,28 C14,44 21,50 32,50 C43,50 50,44 50,28 Z" />
+    <!-- Ragi Koozh Cream Base -->
+    <path
+        android:fillColor="#78350F"
+        android:pathData="M16,28 C16,22 48,22 48,28 C48,34 16,34 16,28 Z" />
+    <!-- Buttermilk swirl -->
+    <path
+        android:strokeColor="#FEF3C7"
+        android:strokeWidth="2"
+        android:fillColor="#00000000"
+        android:pathData="M24,28 C27,25 36,25 38,28 C40,30 30,32 27,29" />
+    <!-- Shallots / Curry leaves -->
+    <path
+        android:fillColor="#E11D48"
+        android:pathData="M24,26 A2,1.5 0 1,1 24,26.01 Z M39,27 A2,1.5 0 1,1 39,27.01 Z" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M31,24 L35,23 L33,27 Z" />
+    <!-- Green Chili Side -->
+    <path
+        android:fillColor="#15803D"
+        android:pathData="M48,39 Q55,36 58,41 Q53,43 48,39 Z" />
+</vector>

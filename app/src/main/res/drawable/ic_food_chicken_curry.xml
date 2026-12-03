@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Bowl Base -->
+    <path
+        android:fillColor="#F3E8FF"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="2.5"
+        android:pathData="M8,32 C8,48 20,56 32,56 C44,56 56,48 56,32 Z" />
+    <path
+        android:fillColor="#E9D5FF"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="2"
+        android:pathData="M6,32 C6,28 58,28 58,32 C58,36 6,36 6,32 Z" />
+    <!-- Rich Chicken Curry Gravy -->
+    <path
+        android:fillColor="#B45309"
+        android:pathData="M12,31 C16,21 28,19 32,19 C38,19 48,21 52,31 Z" />
+    <path
+        android:fillColor="#92400E"
+        android:pathData="M16,30 C20,23 28,21 34,21 C42,21 46,25 48,30 Z" />
+    <!-- Tender Chicken Pieces -->
+    <path
+        android:fillColor="#FED7AA"
+        android:strokeColor="#EA580C"
+        android:strokeWidth="1"
+        android:pathData="M20,24 C20,20 28,20 28,25 C28,28 22,29 20,24 Z" />
+    <path
+        android:fillColor="#FED7AA"
+        android:strokeColor="#EA580C"
+        android:strokeWidth="1"
+        android:pathData="M34,23 C34,19 42,20 41,25 C40,28 34,27 34,23 Z" />
+    <!-- Fresh Coriander Garnish -->
+    <path
+        android:fillColor="#15803D"
+        android:pathData="M27,21 C28,19 31,19 30,22 Z M32,24 C33,22 36,23 35,25 Z M25,27 C26,25 28,26 27,28 Z" />
+</vector>

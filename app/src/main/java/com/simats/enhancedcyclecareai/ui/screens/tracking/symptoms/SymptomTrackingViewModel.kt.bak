@@ -1,0 +1,277 @@
+package com.simats.enhancedcyclecareai.ui.screens.tracking.symptoms
+
+import android.content.Context
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.simats.enhancedcyclecareai.data.model.SymptomRecord
+import com.simats.enhancedcyclecareai.data.repository.SymptomRepository
+import com.simats.enhancedcyclecareai.data.session.SessionManager
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+
+sealed interface SymptomTrackingUiEvent {
+    data object NavigateBack : SymptomTrackingUiEvent
+    data class ShowToast(val message: String) : SymptomTrackingUiEvent
+}
+
+class SymptomTrackingViewModel(
+    private val symptomRepository: SymptomRepository = SymptomRepository()
+) : ViewModel() {
+
+    private val displayDateFormat = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
+    private val apiDateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+
+    private val _dateText = MutableStateFlow("${displayDateFormat.format(Date())} · Today")
+    val dateText: StateFlow<String> = _dateText.asStateFlow()
+
+    private val _selectedSymptoms = MutableStateFlow(setOf("Fatigue"))
+    val selectedSymptoms: StateFlow<Set<String>> = _selectedSymptoms.asStateFlow()
+
+    private val _focusedSymptom = MutableStateFlow("Fatigue")
+    val focusedSymptom: StateFlow<String> = _focusedSymptom.asStateFlow()
+
+    private val _severityLevel = MutableStateFlow(3f)
+    val severityLevel: StateFlow<Float> = _severityLevel.asStateFlow()
+
+    private val _durationText = MutableStateFlow("About 2 hours")
+    val durationText: StateFlow<String> = _durationText.asStateFlow()
+
+    private val _notesText = MutableStateFlow("Lower energy in the afternoon after a shorter night's sleep.")
+    val notesText: StateFlow<String> = _notesText.asStateFlow()
+
+    private val _selectedTab = MutableStateFlow("Track")
+    val selectedTab: StateFlow<String> = _selectedTab.asStateFlow()
+
+    private val _symptomHistory = MutableStateFlow<List<SymptomRecord>>(emptyList())
+    val symptomHistory: StateFlow<List<SymptomRecord>> = _symptomHistory.asStateFlow()
+
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
+
+    private val _isSaving = MutableStateFlow(false)
+    val isSaving: StateFlow<Boolean> = _isSaving.asStateFlow()
+
+    private val _deletingSymptomId = MutableStateFlow<Int?>(null)
+    val deletingSymptomId: StateFlow<Int?> = _deletingSymptomId.asStateFlow()
+
+    private val _uiEvent = MutableSharedFlow<SymptomTrackingUiEvent>()
+    val uiEvent: SharedFlow<SymptomTrackingUiEvent> = _uiEvent.asSharedFlow()
+
+    fun toggleSymptom(symptom: String) {
+        val current = _selectedSymptoms.value.toMutableSet()
+        if (current.contains(symptom)) {
+            current.remove(symptom)
+            if (_focusedSymptom.value == symptom) {
+                _focusedSymptom.value = current.firstOrNull() ?: ""
+            }
+        } else {
+            current.add(symptom)
+            _focusedSymptom.value = symptom
+        }
+        _selectedSymptoms.value = current
+    }
+
+    fun onDateChange(value: String) {
+        _dateText.value = value
+    }
+
+    fun onSeverityChange(value: Float) {
+        _severityLevel.value = value
+    }
+
+    fun onDurationChange(value: String) {
+        _durationText.value = value
+    }
+
+    fun onNotesChange(value: String) {
+        _notesText.value = value
+    }
+
+    fun loadSymptomHistory(context: Context) {
+        val userId = try {
+            SessionManager.getInstance(context).getUserId()
+        } catch (_: Exception) {
+            -1
+        }
+
+        if (userId <= 0) return
+
+        viewModelScope.launch {
+            _isLoading.value = true
+            val result = symptomRepository.getSymptomHistory(userId)
+            _isLoading.value = false
+            if (result.isSuccess) {
+                _symptomHistory.value = result.getOrDefault(emptyList())
+            }
+        }
+    }
+
+    fun onSaveSymptoms(context: Context) {
+        if (_isSaving.value) return
+
+        val userId = try {
+            SessionManager.getInstance(context).getUserId()
+        } catch (_: Exception) {
+            -1
+        }
+
+        if (userId <= 0) {
+            viewModelScope.launch {
+                _uiEvent.emit(SymptomTrackingUiEvent.ShowToast("Please log in to record symptoms."))
+            }
+            return
+        }
+
+        val symptomsToSave = _selectedSymptoms.value
+        if (symptomsToSave.isEmpty()) {
+            viewModelScope.launch {
+                _uiEvent.emit(SymptomTrackingUiEvent.ShowToast("Please select at least one symptom to save."))
+            }
+            return
+        }
+
+        val dateToSave = resolveApiDate(_dateText.value)
+        val severityToSave = getSeverityLabel(_severityLevel.value)
+
+        val combinedNotes = buildString {
+            if (_durationText.value.isNotBlank()) {
+                append("Duration: ").append(_durationText.value.trim())
+            }
+            if (_notesText.value.isNotBlank()) {
+                if (isNotEmpty()) append(". ")
+                append(_notesText.value.trim())
+            }
+        }.ifBlank { null }
+
+        viewModelScope.launch {
+            _isSaving.value = true
+            var allSuccess = true
+            var lastErrorMessage = ""
+
+            for (symptom in symptomsToSave) {
+                val result = symptomRepository.addSymptom(
+                    userId = userId,
+                    symptomName = symptom,
+                    severity = severityToSave,
+                    symptomDate = dateToSave,
+                    notes = combinedNotes
+                )
+                if (result.isFailure) {
+                    allSuccess = false
+                    lastErrorMessage = result.exceptionOrNull()?.message ?: "Failed to save symptom"
+                }
+            }
+
+            _isSaving.value = false
+
+            if (allSuccess) {
+                val category = getSeverityCategory(_severityLevel.value)
+                val severityInt = _severityLevel.value.toInt()
+                val primarySymptom = _focusedSymptom.value.ifBlank { symptomsToSave.first() }
+                val displayTitle = if (primarySymptom.equals("fatigue", ignoreCase = true)) {
+                    "$category fatigue"
+                } else {
+                    "$category $primarySymptom"
+                }
+                val displaySubtitle = "Today · $severityInt/10 severity"
+
+                try {
+                    SessionManager.getInstance(context).saveRecentSymptom(displayTitle, displaySubtitle)
+                } catch (_: Exception) {}
+
+                _uiEvent.emit(SymptomTrackingUiEvent.ShowToast("Symptoms saved successfully!"))
+                loadSymptomHistory(context)
+            } else {
+                _uiEvent.emit(SymptomTrackingUiEvent.ShowToast(lastErrorMessage))
+            }
+        }
+    }
+
+    fun deleteSymptom(context: Context, symptomId: Int) {
+        val userId = try {
+            SessionManager.getInstance(context).getUserId()
+        } catch (_: Exception) {
+            -1
+        }
+
+        if (userId <= 0) {
+            viewModelScope.launch {
+                _uiEvent.emit(SymptomTrackingUiEvent.ShowToast("User session not found."))
+            }
+            return
+        }
+
+        viewModelScope.launch {
+            _deletingSymptomId.value = symptomId
+            val result = symptomRepository.deleteSymptom(symptomId, userId)
+            _deletingSymptomId.value = null
+
+            if (result.isSuccess) {
+                _symptomHistory.value = _symptomHistory.value.filter { it.id != symptomId }
+                _uiEvent.emit(SymptomTrackingUiEvent.ShowToast("Symptom deleted successfully"))
+            } else {
+                val msg = result.exceptionOrNull()?.message ?: "Failed to delete symptom"
+                _uiEvent.emit(SymptomTrackingUiEvent.ShowToast(msg))
+            }
+        }
+    }
+
+    fun onBackClicked() {
+        viewModelScope.launch {
+            _uiEvent.emit(SymptomTrackingUiEvent.NavigateBack)
+        }
+    }
+
+    fun getSeverityCategory(level: Float): String {
+        val rounded = level.toInt()
+        return when {
+            rounded <= 0 -> "None"
+            rounded <= 3 -> "Mild"
+            rounded <= 6 -> "Moderate"
+            else -> "Severe"
+        }
+    }
+
+    private fun getSeverityLabel(level: Float): String {
+        val rounded = level.toInt()
+        val category = getSeverityCategory(level)
+        return "$rounded / 10 · $category"
+    }
+
+    private fun resolveApiDate(rawDateText: String): String {
+        val trimmed = rawDateText.trim()
+        try {
+            if (trimmed.matches(Regex("""\d{4}-\d{2}-\d{2}"""))) {
+                return trimmed
+            }
+        } catch (_: Exception) {}
+
+        val candidate = trimmed.split("·", "-").first().trim()
+        val formats = listOf(
+            SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH),
+            SimpleDateFormat("d MMM yyyy", Locale.ENGLISH),
+            SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH),
+            SimpleDateFormat("dd/MM/yyyy", Locale.ENGLISH),
+            SimpleDateFormat("MM/dd/yyyy", Locale.ENGLISH)
+        )
+        for (fmt in formats) {
+            try {
+                val parsed = fmt.parse(candidate)
+                if (parsed != null) {
+                    return apiDateFormat.format(parsed)
+                }
+            } catch (_: Exception) {}
+        }
+
+        return apiDateFormat.format(Date())
+    }
+}

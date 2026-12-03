@@ -1,0 +1,38 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Bowl Base -->
+    <path
+        android:fillColor="#F3E8FF"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="2.5"
+        android:pathData="M8,32 C8,48 20,56 32,56 C44,56 56,48 56,32 Z" />
+    <path
+        android:fillColor="#E9D5FF"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="2"
+        android:pathData="M6,32 C6,28 58,28 58,32 C58,36 6,36 6,32 Z" />
+    <!-- White / Kala Chana Sundal Base -->
+    <path
+        android:fillColor="#FEF3C7"
+        android:pathData="M12,31 C15,20 28,18 32,18 C38,18 49,20 52,31 Z" />
+    <!-- Plump Chickpeas (Sundal) -->
+    <path
+        android:fillColor="#D97706"
+        android:strokeColor="#92400E"
+        android:strokeWidth="1"
+        android:pathData="M18,26 A3.5,3.5 0 1,1 18,26.01 Z M25,22 A3.5,3.5 0 1,1 25,22.01 Z M33,21 A3.5,3.5 0 1,1 33,21.01 Z M41,23 A3.5,3.5 0 1,1 41,23.01 Z M47,27 A3.5,3.5 0 1,1 47,27.01 Z M24,28 A3.5,3.5 0 1,1 24,28.01 Z M32,27 A3.5,3.5 0 1,1 32,27.01 Z M40,29 A3.5,3.5 0 1,1 40,29.01 Z" />
+    <!-- Grated Coconut Flecks (White) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,21 L22,20 L23,22 Z M29,20 L31,19 L32,21 Z M37,20 L39,21 L38,23 Z M28,26 L30,25 L29,27 Z M44,25 L46,26 L45,28 Z" />
+    <!-- Mustard seeds & Curry leaves -->
+    <path
+        android:fillColor="#111827"
+        android:pathData="M22,23 A1,1 0 1,1 22,23.01 Z M36,22 A1,1 0 1,1 36,22.01 Z M30,29 A1,1 0 1,1 30,29.01 Z" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M27,19 C28,17 31,18 30,20 Z M43,21 C44,19 46,20 45,22 Z" />
+</vector>

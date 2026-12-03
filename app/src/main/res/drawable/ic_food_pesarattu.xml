@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Plate -->
+    <path
+        android:fillColor="#FAF5FF"
+        android:strokeColor="#C4B5FD"
+        android:strokeWidth="2"
+        android:pathData="M6,36 C6,48 18,56 32,56 C46,56 58,48 58,36 C58,26 46,20 32,20 C18,20 6,26 6,36 Z" />
+    <!-- Pesarattu Green Moong Dosa -->
+    <path
+        android:fillColor="#65A30D"
+        android:strokeColor="#3F6212"
+        android:strokeWidth="1.5"
+        android:pathData="M12,39 C15,27 42,24 48,36 C49,44 35,49 21,47 C14,46 11,43 12,39 Z" />
+    <!-- Onion & Ginger Topping -->
+    <path
+        android:fillColor="#FCE7F3"
+        android:pathData="M24,35 H27 V37 H24 Z M32,33 H35 V35 H32 Z M30,40 H33 V42 H30 Z" />
+    <path
+        android:fillColor="#166534"
+        android:pathData="M20,38 H22 V40 H20 Z M37,38 H39 V40 H37 Z" />
+    <!-- Ginger Chutney Bowl -->
+    <path
+        android:fillColor="#F97316"
+        android:strokeColor="#9A3412"
+        android:strokeWidth="1.5"
+        android:pathData="M43,21 C43,27 47,30 52,30 C57,30 60,27 60,21 Z" />
+</vector>

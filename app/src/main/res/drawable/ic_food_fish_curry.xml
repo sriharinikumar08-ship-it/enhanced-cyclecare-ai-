@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Plate -->
+    <path
+        android:fillColor="#FAF5FF"
+        android:strokeColor="#C4B5FD"
+        android:strokeWidth="2"
+        android:pathData="M6,38 C6,50 18,56 32,56 C46,56 58,50 58,38 C58,28 46,22 32,22 C18,22 6,28 6,38 Z" />
+    <!-- Clay Fish Curry Pot -->
+    <path
+        android:fillColor="#9A3412"
+        android:strokeColor="#7C2D12"
+        android:strokeWidth="1.5"
+        android:pathData="M14,31 C14,45 21,50 32,50 C43,50 50,45 50,31 Z" />
+    <!-- Tangy Red Tamarind Gravy -->
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M16,31 C16,25 48,25 48,31 C48,36 16,36 16,31 Z" />
+    <!-- Fish Fillet Piece -->
+    <path
+        android:fillColor="#FEF3C7"
+        android:strokeColor="#D97706"
+        android:strokeWidth="1"
+        android:pathData="M24,30 C27,26 37,26 40,30 C37,33 27,33 24,30 Z" />
+    <!-- Curry Leaf Garnish -->
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M34,26 L39,25 L36,29 Z M21,29 L24,27 L23,31 Z" />
+</vector>

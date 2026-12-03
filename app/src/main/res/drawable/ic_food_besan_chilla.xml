@@ -1,0 +1,38 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Plate -->
+    <path
+        android:fillColor="#FAF5FF"
+        android:strokeColor="#C4B5FD"
+        android:strokeWidth="2"
+        android:pathData="M6,36 C6,48 18,56 32,56 C46,56 58,48 58,36 C58,26 46,20 32,20 C18,20 6,26 6,36 Z" />
+    <!-- Besan Chilla Crepe (Golden savory chickpea pancake) -->
+    <path
+        android:fillColor="#F59E0B"
+        android:strokeColor="#D97706"
+        android:strokeWidth="1.5"
+        android:pathData="M12,36 C12,46 22,50 34,50 C44,50 50,44 50,34 C50,26 40,24 30,24 C20,24 12,28 12,36 Z" />
+    <!-- Brown toasted spots -->
+    <path
+        android:fillColor="#B45309"
+        android:pathData="M20,32 A2,2 0 1,1 20,32.01 Z M28,38 A2.5,2.5 0 1,1 28,38.01 Z M36,32 A2,2 0 1,1 36,32.01 Z M38,42 A1.5,1.5 0 1,1 38,42.01 Z M22,42 A1.8,1.8 0 1,1 22,42.01 Z M32,28 A2,2 0 1,1 32,28.01 Z" />
+    <!-- Diced tomatoes & green coriander specks -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M24,35 H27 V37 H24 Z M32,36 H35 V38 H32 Z M26,44 H29 V46 H26 Z M40,36 H42 V38 H40 Z" />
+    <path
+        android:fillColor="#15803D"
+        android:pathData="M18,36 H20 V38 H18 Z M34,30 H36 V32 H34 Z M42,40 H44 V42 H42 Z M30,42 H32 V44 H30 Z" />
+    <!-- Small Mint Chutney Cup -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="1.5"
+        android:pathData="M44,22 C44,28 48,32 54,32 C58,32 60,28 60,22 Z" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M45,23 C46,28 49,30 54,30 C57,30 59,28 59,23 Z" />
+</vector>

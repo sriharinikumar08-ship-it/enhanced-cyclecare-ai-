@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Ghee / Healthy Oil Drop -->
+    <path
+        android:fillColor="#FBBF24"
+        android:strokeColor="#D97706"
+        android:strokeWidth="1.5"
+        android:pathData="M16,6 C16,6 8,16 8,20 C8,24.4 11.6,28 16,28 C20.4,28 24,24.4 24,20 C24,16 16,6 16,6 Z" />
+    <path
+        android:fillColor="#FEF3C7"
+        android:pathData="M13,18 C12,19 12,21 14,22 C15,22 15,20 14,19 Z" />
+</vector>

@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Beautiful generic nutritious meal icon in CycleCare purple theme -->
+    <path
+        android:fillColor="#F3E8FF"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="2.5"
+        android:pathData="M8,32 C8,48 20,56 32,56 C44,56 56,48 56,32 Z" />
+    <path
+        android:fillColor="#E9D5FF"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="2"
+        android:pathData="M6,32 C6,28 58,28 58,32 C58,36 6,36 6,32 Z" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M12,31 C16,22 28,20 32,20 C38,20 48,24 52,31 Z" />
+    <!-- Fresh Herb Garnishes -->
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M26,26 C24,20 30,16 34,22 C30,26 27,27 26,26 Z" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M34,24 C36,18 42,20 40,26 C36,26 34,25 34,24 Z" />
+</vector>

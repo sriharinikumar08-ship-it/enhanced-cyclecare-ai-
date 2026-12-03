@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Spices / Mortar or Seed Grains -->
+    <path
+        android:fillColor="#D97706"
+        android:pathData="M10,14 A2,2 0 1,1 10,14.01 Z M18,10 A2,2 0 1,1 18,10.01 Z M22,18 A2,2 0 1,1 22,18.01 Z M14,22 A2,2 0 1,1 14,22.01 Z" />
+    <path
+        android:fillColor="#15803D"
+        android:pathData="M8,20 C7,17 11,16 12,18 Z" />
+</vector>

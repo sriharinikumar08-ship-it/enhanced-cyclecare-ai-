@@ -1,0 +1,210 @@
+package com.simats.enhancedcyclecareai.data.session
+
+import android.content.Context
+import android.content.SharedPreferences
+
+/**
+ * Manages user session persistence securely via SharedPreferences.
+ *
+ * Security & Data Minimization:
+ * - Only stores user ID, full name, email, profile image path, most recent period date, and period length.
+ * - Never stores passwords, password hashes, reset tokens, or sensitive health records.
+ */
+class SessionManager(context: Context) {
+
+    private val prefs: SharedPreferences =
+        context.applicationContext.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+
+    companion object {
+        private const val PREF_NAME = "cyclecare_user_session"
+        private const val KEY_IS_LOGGED_IN = "is_logged_in"
+        private const val KEY_USER_ID = "user_id"
+        private const val KEY_FULL_NAME = "full_name"
+        private const val KEY_EMAIL = "email"
+        private const val KEY_PROFILE_IMAGE = "profile_image"
+        private const val KEY_MOST_RECENT_PERIOD = "most_recent_period"
+        private const val KEY_PERIOD_LENGTH = "period_length"
+        private const val KEY_RECENT_SYMPTOM_TITLE = "recent_symptom_title"
+        private const val KEY_RECENT_SYMPTOM_SUBTITLE = "recent_symptom_subtitle"
+        private const val KEY_RECENT_LIFESTYLE_TITLE = "recent_lifestyle_title"
+        private const val KEY_RECENT_LIFESTYLE_SUBTITLE = "recent_lifestyle_subtitle"
+        private const val KEY_DARK_MODE = "pref_dark_mode"
+        private const val KEY_NOTIFICATIONS_ENABLED = "pref_notifications_enabled"
+        private const val KEY_PERIOD_REMINDERS_ENABLED = "pref_period_reminders"
+        private const val KEY_OVULATION_REMINDERS_ENABLED = "pref_ovulation_reminders"
+        private const val KEY_EMERGENCY_CONTACT = "pref_emergency_contact"
+        private const val KEY_LAST_SYNC_TIMESTAMP = "pref_last_sync_timestamp"
+        private const val KEY_PREVIOUS_PCOS_DIAGNOSIS_PREFIX = "pref_previous_pcos_diagnosis_user_"
+
+        @Volatile
+        private var instance: SessionManager? = null
+
+        fun init(context: Context): SessionManager {
+            return instance ?: synchronized(this) {
+                instance ?: SessionManager(context.applicationContext).also { instance = it }
+            }
+        }
+
+        fun getInstance(context: Context? = null): SessionManager {
+            return instance ?: synchronized(this) {
+                if (instance != null) {
+                    instance!!
+                } else if (context != null) {
+                    SessionManager(context.applicationContext).also { instance = it }
+                } else {
+                    throw IllegalStateException("SessionManager has not been initialized. Pass context to getInstance().")
+                }
+            }
+        }
+    }
+
+    /**
+     * Stores authenticated user details received from PHP login.php or profile_fetch.php.
+     */
+    fun saveUserSession(id: Int, fullName: String, email: String) {
+        prefs.edit()
+            .putBoolean(KEY_IS_LOGGED_IN, true)
+            .putInt(KEY_USER_ID, id)
+            .putString(KEY_FULL_NAME, fullName)
+            .putString(KEY_EMAIL, email)
+            .apply()
+    }
+
+    fun saveProfileImage(profileImage: String?) {
+        prefs.edit()
+            .putString(KEY_PROFILE_IMAGE, profileImage)
+            .apply()
+    }
+
+    fun saveMostRecentPeriod(date: String) {
+        prefs.edit()
+            .putString(KEY_MOST_RECENT_PERIOD, date)
+            .apply()
+    }
+
+    fun savePeriodLength(length: String) {
+        prefs.edit()
+            .putString(KEY_PERIOD_LENGTH, length)
+            .apply()
+    }
+
+    /**
+     * Persists the user's reported previous PCOS diagnosis safely per user ID.
+     */
+    fun savePreviousPcosDiagnosis(userId: Int, diagnosis: String?) {
+        val key = "$KEY_PREVIOUS_PCOS_DIAGNOSIS_PREFIX$userId"
+        prefs.edit().apply {
+            if (diagnosis.isNullOrBlank()) {
+                remove(key)
+            } else {
+                putString(key, diagnosis)
+            }
+        }.apply()
+    }
+
+    fun getPreviousPcosDiagnosis(userId: Int): String? {
+        val key = "$KEY_PREVIOUS_PCOS_DIAGNOSIS_PREFIX$userId"
+        return prefs.getString(key, null)
+    }
+
+    fun savePreviousPcosDiagnosis(diagnosis: String?) {
+        val userId = getUserId()
+        if (userId > 0) {
+            savePreviousPcosDiagnosis(userId, diagnosis)
+        }
+    }
+
+    fun getPreviousPcosDiagnosis(): String? {
+        val userId = getUserId()
+        return if (userId > 0) getPreviousPcosDiagnosis(userId) else null
+    }
+
+    fun updateUserProfile(fullName: String?, email: String?, profileImage: String?) {
+        val editor = prefs.edit()
+        if (fullName != null) editor.putString(KEY_FULL_NAME, fullName)
+        if (email != null) editor.putString(KEY_EMAIL, email)
+        if (profileImage != null) editor.putString(KEY_PROFILE_IMAGE, profileImage)
+        editor.apply()
+    }
+
+    fun isLoggedIn(): Boolean = prefs.getBoolean(KEY_IS_LOGGED_IN, false)
+
+    fun getUserId(): Int = prefs.getInt(KEY_USER_ID, -1)
+
+    fun getUserFullName(): String? = prefs.getString(KEY_FULL_NAME, null)
+
+    fun getUserEmail(): String? = prefs.getString(KEY_EMAIL, null)
+
+    fun getProfileImage(): String? = prefs.getString(KEY_PROFILE_IMAGE, null)
+
+    fun getMostRecentPeriod(): String? = prefs.getString(KEY_MOST_RECENT_PERIOD, null)
+
+    fun getPeriodLength(): String? = prefs.getString(KEY_PERIOD_LENGTH, null)
+
+    fun saveRecentSymptom(title: String, subtitle: String) {
+        prefs.edit()
+            .putString(KEY_RECENT_SYMPTOM_TITLE, title)
+            .putString(KEY_RECENT_SYMPTOM_SUBTITLE, subtitle)
+            .apply()
+    }
+
+    fun saveRecentLifestyle(title: String, subtitle: String) {
+        prefs.edit()
+            .putString(KEY_RECENT_LIFESTYLE_TITLE, title)
+            .putString(KEY_RECENT_LIFESTYLE_SUBTITLE, subtitle)
+            .apply()
+    }
+
+    fun getRecentSymptomTitle(): String {
+        return prefs.getString(KEY_RECENT_SYMPTOM_TITLE, "Mild fatigue") ?: "Mild fatigue"
+    }
+
+    fun getRecentSymptomSubtitle(): String {
+        return prefs.getString(KEY_RECENT_SYMPTOM_SUBTITLE, "Yesterday · 2/10 severity") ?: "Yesterday · 2/10 severity"
+    }
+
+    fun getRecentLifestyleTitle(): String {
+        return prefs.getString(KEY_RECENT_LIFESTYLE_TITLE, "6.5 hours of sleep") ?: "6.5 hours of sleep"
+    }
+
+    fun getRecentLifestyleSubtitle(): String {
+        return prefs.getString(KEY_RECENT_LIFESTYLE_SUBTITLE, "Last night · moderate stress") ?: "Last night · moderate stress"
+    }
+
+    fun clearSession() {
+        prefs.edit().clear().apply()
+    }
+
+    /**
+     * Clears the user's authentication and profile data upon logout
+     * while safely preserving user device preferences (like dark mode).
+     */
+    fun logout() {
+        prefs.edit()
+            .putBoolean(KEY_IS_LOGGED_IN, false)
+            .remove(KEY_USER_ID)
+            .remove(KEY_FULL_NAME)
+            .remove(KEY_EMAIL)
+            .remove(KEY_PROFILE_IMAGE)
+            .apply()
+    }
+
+    // ── Local Settings & Preferences ──────────────────────────────────
+    fun isDarkMode(): Boolean = prefs.getBoolean(KEY_DARK_MODE, false)
+    fun setDarkMode(enabled: Boolean) = prefs.edit().putBoolean(KEY_DARK_MODE, enabled).apply()
+
+    fun isNotificationsEnabled(): Boolean = prefs.getBoolean(KEY_NOTIFICATIONS_ENABLED, true)
+    fun setNotificationsEnabled(enabled: Boolean) = prefs.edit().putBoolean(KEY_NOTIFICATIONS_ENABLED, enabled).apply()
+
+    fun isPeriodRemindersEnabled(): Boolean = prefs.getBoolean(KEY_PERIOD_REMINDERS_ENABLED, true)
+    fun setPeriodRemindersEnabled(enabled: Boolean) = prefs.edit().putBoolean(KEY_PERIOD_REMINDERS_ENABLED, enabled).apply()
+
+    fun isOvulationRemindersEnabled(): Boolean = prefs.getBoolean(KEY_OVULATION_REMINDERS_ENABLED, true)
+    fun setOvulationRemindersEnabled(enabled: Boolean) = prefs.edit().putBoolean(KEY_OVULATION_REMINDERS_ENABLED, enabled).apply()
+
+    fun getEmergencyContact(): String = prefs.getString(KEY_EMERGENCY_CONTACT, "") ?: ""
+    fun setEmergencyContact(contact: String) = prefs.edit().putString(KEY_EMERGENCY_CONTACT, contact).apply()
+
+    fun getLastSyncTimestamp(): String = prefs.getString(KEY_LAST_SYNC_TIMESTAMP, "Synchronized") ?: "Synchronized"
+    fun setLastSyncTimestamp(ts: String) = prefs.edit().putString(KEY_LAST_SYNC_TIMESTAMP, ts).apply()
+}

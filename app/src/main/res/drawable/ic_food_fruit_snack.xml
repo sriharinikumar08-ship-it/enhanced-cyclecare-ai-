@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Bowl Base -->
+    <path
+        android:fillColor="#F3E8FF"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="2.5"
+        android:pathData="M8,32 C8,48 20,56 32,56 C44,56 56,48 56,32 Z" />
+    <path
+        android:fillColor="#E9D5FF"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="2"
+        android:pathData="M6,32 C6,28 58,28 58,32 C58,36 6,36 6,32 Z" />
+    <!-- Fresh Cut Fruit Slices (Papaya/Apple/Pomegranate) -->
+    <!-- Papaya / Mango wedge (Orange) -->
+    <path
+        android:fillColor="#FB923C"
+        android:strokeColor="#EA580C"
+        android:strokeWidth="1"
+        android:pathData="M16,28 C16,20 26,18 30,24 C30,30 20,32 16,28 Z" />
+    <!-- Crisp Apple / Pear wedge (Light Green) -->
+    <path
+        android:fillColor="#86EFAC"
+        android:strokeColor="#16A34A"
+        android:strokeWidth="1"
+        android:pathData="M32,22 C34,16 44,18 44,24 C44,28 36,30 32,22 Z" />
+    <!-- Ruby Pomegranate arils / Roasted seeds -->
+    <path
+        android:fillColor="#E11D48"
+        android:pathData="M24,29 A2,2 0 1,1 24,29.01 Z M33,26 A2,2 0 1,1 33,26.01 Z M41,27 A2,2 0 1,1 41,27.01 Z" />
+    <path
+        android:fillColor="#713F12"
+        android:pathData="M27,24 A1.5,1.5 0 1,1 27,24.01 Z M37,21 A1.5,1.5 0 1,1 37,21.01 Z" />
+</vector>

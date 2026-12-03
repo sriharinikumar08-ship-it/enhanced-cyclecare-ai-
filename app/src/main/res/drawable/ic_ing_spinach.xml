@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Spinach Leaf -->
+    <path
+        android:fillColor="#16A34A"
+        android:strokeColor="#15803D"
+        android:strokeWidth="1.5"
+        android:pathData="M16,4 C8,10 6,22 16,28 C26,22 24,10 16,4 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#86EFAC"
+        android:strokeWidth="1.5"
+        android:pathData="M16,6 V26 M16,12 L12,9 M16,16 L20,13 M16,20 L12,17" />
+</vector>

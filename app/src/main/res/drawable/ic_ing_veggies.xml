@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Carrot & Green Pea -->
+    <path
+        android:fillColor="#EA580C"
+        android:strokeColor="#C2410C"
+        android:strokeWidth="1.2"
+        android:pathData="M18,10 L10,26 C9,27 11,28 12,27 L22,13 Z" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M20,8 C19,5 24,6 23,9 Z" />
+    <path
+        android:fillColor="#22C55E"
+        android:strokeColor="#16A34A"
+        android:strokeWidth="1"
+        android:pathData="M22,22 A3,3 0 1,1 22,22.01 Z" />
+</vector>

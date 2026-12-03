@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Bowl -->
+    <path
+        android:fillColor="#FAF5FF"
+        android:strokeColor="#C4B5FD"
+        android:strokeWidth="2"
+        android:pathData="M8,36 C8,48 19,56 32,56 C45,56 56,48 56,36 C56,26 45,20 32,20 C19,20 8,26 8,36 Z" />
+    <path
+        android:fillColor="#16A34A"
+        android:strokeColor="#15803D"
+        android:strokeWidth="1.5"
+        android:pathData="M14,32 C14,45 21,50 32,50 C43,50 50,45 50,32 Z" />
+    <!-- Sprouted Moong Base -->
+    <path
+        android:fillColor="#BEF264"
+        android:pathData="M16,32 C16,24 48,24 48,32 C48,36 16,36 16,32 Z" />
+    <!-- Pomegranate Seeds & Cucumber -->
+    <path
+        android:fillColor="#E11D48"
+        android:pathData="M24,29 A1.8,1.8 0 1,1 24,29.01 Z M32,27 A1.8,1.8 0 1,1 32,27.01 Z M39,30 A1.8,1.8 0 1,1 39,30.01 Z M28,32 A1.8,1.8 0 1,1 28,32.01 Z" />
+    <path
+        android:fillColor="#4ADE80"
+        android:pathData="M34,31 H37 V34 H34 Z M20,30 H23 V33 H20 Z" />
+</vector>

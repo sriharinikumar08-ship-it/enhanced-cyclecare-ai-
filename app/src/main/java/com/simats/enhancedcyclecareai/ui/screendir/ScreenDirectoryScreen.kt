@@ -1,4 +1,5 @@
 package com.simats.enhancedcyclecareai.ui.screendir
+import com.simats.enhancedcyclecareai.ui.theme.CardSurface
 
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.simats.enhancedcyclecareai.R
+import com.simats.enhancedcyclecareai.ui.components.TopBarOverflowMenu
 import com.simats.enhancedcyclecareai.ui.theme.BadgeBackground
 import com.simats.enhancedcyclecareai.ui.theme.FieldBorder
 import com.simats.enhancedcyclecareai.ui.theme.PrimaryPurple
@@ -124,7 +126,7 @@ fun ScreenDirectoryScreen(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(20.dp))
-                                .background(if (isSelected) PrimaryPurple else Color.White)
+                                .background(if (isSelected) PrimaryPurple else CardSurface)
                                 .border(
                                     1.dp,
                                     if (isSelected) PrimaryPurple else FieldBorder,
@@ -226,20 +228,10 @@ private fun ScreenDirectoryHeader(
             )
         }
 
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .border(1.dp, FieldBorder, RoundedCornerShape(12.dp)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                painter = painterResource(id = R.drawable.ic_more),
-                contentDescription = "Options",
-                tint = SubtitleMuted,
-                modifier = Modifier.size(20.dp)
-            )
-        }
+        TopBarOverflowMenu(
+            screenName = "Screen Directory",
+            onNavigateHome = onBackClick
+        )
     }
 }
 
@@ -252,7 +244,7 @@ private fun ScreenCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(Color.White)
+            .background(CardSurface)
             .border(1.dp, FieldBorder, RoundedCornerShape(16.dp))
             .clickable { onClick() }
             .padding(16.dp)
@@ -334,7 +326,7 @@ private fun ScreenDirectoryBottomNavigationBar(
         modifier = modifier
             .fillMaxWidth()
             .height(64.dp)
-            .background(Color.White)
+            .background(CardSurface)
             .border(1.dp, FieldBorder, RectangleShape)
     ) {
         Row(

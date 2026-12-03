@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Plate / Pan Base -->
+    <path
+        android:fillColor="#F3E8FF"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="2.5"
+        android:pathData="M8,34 C8,50 20,56 32,56 C44,56 56,50 56,34 Z" />
+    <path
+        android:fillColor="#E9D5FF"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="2"
+        android:pathData="M6,34 C6,30 58,30 58,34 C58,38 6,38 6,34 Z" />
+    <!-- Golden Scrambled Egg Bhurji -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M12,33 C15,22 28,20 32,20 C38,20 49,22 52,33 Z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M16,32 C19,25 27,23 32,23 C38,23 44,25 48,32 Z" />
+    <!-- Diced Tomatoes (Red) & Onions (Pink) -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M22,25 A2,2 0 1,1 22,25.01 Z M36,24 A2,2 0 1,1 36,24.01 Z M29,29 A2,2 0 1,1 29,29.01 Z M44,27 A2,2 0 1,1 44,27.01 Z" />
+    <path
+        android:fillColor="#F472B6"
+        android:pathData="M26,24 A1.5,1.5 0 1,1 26,24.01 Z M40,26 A1.5,1.5 0 1,1 40,26.01 Z M32,26 A1.5,1.5 0 1,1 32,26.01 Z" />
+    <!-- Green Chilies & Coriander -->
+    <path
+        android:fillColor="#15803D"
+        android:pathData="M20,28 L23,27 L22,29 Z M33,22 L35,21 L34,23 Z M42,23 L44,24 L43,26 Z" />
+</vector>

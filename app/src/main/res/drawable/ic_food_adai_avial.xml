@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Banana Leaf Plate -->
+    <path
+        android:fillColor="#DCFCE7"
+        android:strokeColor="#4ADE80"
+        android:strokeWidth="2"
+        android:pathData="M6,38 C6,50 18,56 32,56 C46,56 58,50 58,38 C58,28 46,22 32,22 C18,22 6,28 6,38 Z" />
+    <!-- Multi-lentil Adai Crepe -->
+    <path
+        android:fillColor="#D97706"
+        android:strokeColor="#92400E"
+        android:strokeWidth="1.5"
+        android:pathData="M11,38 C11,46 19,50 30,50 C40,50 45,45 45,37 C45,29 37,26 27,26 C18,26 11,31 11,38 Z" />
+    <!-- Speckled Dal & Drumstick Leaves -->
+    <path
+        android:fillColor="#166534"
+        android:pathData="M20,34 H22 V36 H20 Z M29,39 H31 V41 H29 Z M25,43 H27 V45 H25 Z" />
+    <path
+        android:fillColor="#B91C1C"
+        android:pathData="M34,34 H36 V36 H34 Z M18,40 H20 V42 H18 Z" />
+    <!-- Avial Bowl -->
+    <path
+        android:fillColor="#FEF9C3"
+        android:strokeColor="#EAB308"
+        android:strokeWidth="1.5"
+        android:pathData="M39,21 C39,28 43,32 50,32 C56,32 59,28 59,21 Z" />
+    <path
+        android:fillColor="#EA580C"
+        android:pathData="M45,23 H48 V26 H45 Z" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M51,24 H54 V27 H51 Z" />
+</vector>

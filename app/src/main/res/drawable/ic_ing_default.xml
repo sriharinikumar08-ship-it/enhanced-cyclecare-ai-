@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Wholesome Ingredient Default (CycleCare Lavender Leaf) -->
+    <path
+        android:fillColor="#E9D5FF"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="1.5"
+        android:pathData="M16,6 C10,6 6,11 6,16 C6,22 10,26 16,26 C22,26 26,22 26,16 C26,11 22,6 16,6 Z" />
+    <path
+        android:fillColor="#7C3AED"
+        android:pathData="M16,10 C14,14 14,18 16,22 C18,18 18,14 16,10 Z" />
+</vector>

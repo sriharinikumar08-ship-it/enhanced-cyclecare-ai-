@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Bowl Base -->
+    <path
+        android:fillColor="#FDF2F8"
+        android:strokeColor="#DB2777"
+        android:strokeWidth="2.5"
+        android:pathData="M8,32 C8,48 20,56 32,56 C44,56 56,48 56,32 Z" />
+    <path
+        android:fillColor="#FCE7F3"
+        android:strokeColor="#DB2777"
+        android:strokeWidth="2"
+        android:pathData="M6,32 C6,28 58,28 58,32 C58,36 6,36 6,32 Z" />
+    <!-- Creamy Oats Porridge -->
+    <path
+        android:fillColor="#FEF3C7"
+        android:pathData="M10,31 C16,20 28,18 32,18 C38,18 50,22 54,31 Z" />
+    <!-- Berries -->
+    <path
+        android:fillColor="#7E22CE"
+        android:pathData="M24,24 A3,3 0 1,1 24,24.01 Z M38,24 A3,3 0 1,1 38,24.01 Z" />
+    <path
+        android:fillColor="#E11D48"
+        android:pathData="M31,22 A2.5,2.5 0 1,1 31,22.01 Z M26,29 A2.5,2.5 0 1,1 26,29.01 Z" />
+    <!-- Pumpkin & Chia seeds -->
+    <path
+        android:fillColor="#15803D"
+        android:pathData="M42,27 L45,26 M44,30 L47,29 M35,28 L37,29" />
+</vector>

@@ -1,0 +1,44 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Plate / Bowl -->
+    <path
+        android:fillColor="#F3E8FF"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="2.5"
+        android:pathData="M8,32 C8,48 20,56 32,56 C44,56 56,48 56,32 Z" />
+    <path
+        android:fillColor="#E9D5FF"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="2"
+        android:pathData="M6,32 C6,28 58,28 58,32 C58,36 6,36 6,32 Z" />
+    <!-- Rich Gravy -->
+    <path
+        android:fillColor="#EA580C"
+        android:pathData="M12,31 C16,22 28,20 32,20 C38,20 48,22 52,31 Z" />
+    <path
+        android:fillColor="#C2410C"
+        android:pathData="M16,30 C20,24 28,22 34,22 C42,22 46,26 48,30 Z" />
+    <!-- White Paneer Cubes -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#FED7AA"
+        android:strokeWidth="1"
+        android:pathData="M18,22 h8 v8 h-8 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#FED7AA"
+        android:strokeWidth="1"
+        android:pathData="M28,25 h9 v9 h-9 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#FED7AA"
+        android:strokeWidth="1"
+        android:pathData="M38,21 h8 v8 h-8 Z" />
+    <!-- Green Bell Pepper Strips & Coriander -->
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M24,20 L27,22 L25,23 Z M36,23 L39,22 L38,25 Z M32,29 L35,31 L33,32 Z" />
+</vector>

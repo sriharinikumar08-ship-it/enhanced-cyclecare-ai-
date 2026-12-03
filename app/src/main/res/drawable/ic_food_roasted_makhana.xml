@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Base -->
+    <path
+        android:fillColor="#FAF5FF"
+        android:strokeColor="#C4B5FD"
+        android:strokeWidth="2"
+        android:pathData="M6,38 C6,50 18,56 32,56 C46,56 58,50 58,38 C58,28 46,22 32,22 C18,22 6,28 6,38 Z" />
+    <!-- Makhana Bowl -->
+    <path
+        android:fillColor="#7C3AED"
+        android:pathData="M10,36 C10,47 16,51 25,51 C34,51 39,47 39,36 Z" />
+    <!-- Puffed Foxnuts (Makhana) -->
+    <path
+        android:fillColor="#FEF3C7"
+        android:strokeColor="#D97706"
+        android:strokeWidth="1"
+        android:pathData="M15,35 A4,4 0 1,1 15,35.01 Z M23,34 A4.5,4.5 0 1,1 23,34.01 Z M31,35 A4,4 0 1,1 31,35.01 Z M19,29 A4,4 0 1,1 19,29.01 Z M27,29 A4,4 0 1,1 27,29.01 Z" />
+    <!-- Glass of Neer Mor / Chaas -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="1.5"
+        android:pathData="M42,20 L55,20 L53,48 L44,48 Z" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M46,22 H48 V24 H46 Z M50,23 H52 V25 H50 Z" />
+</vector>

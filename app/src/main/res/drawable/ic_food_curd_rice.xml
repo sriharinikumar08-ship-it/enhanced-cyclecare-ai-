@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Bowl Base -->
+    <path
+        android:fillColor="#F1F5F9"
+        android:strokeColor="#64748B"
+        android:strokeWidth="2.5"
+        android:pathData="M8,32 C8,48 20,56 32,56 C44,56 56,48 56,32 Z" />
+    <path
+        android:fillColor="#E2E8F0"
+        android:strokeColor="#64748B"
+        android:strokeWidth="2"
+        android:pathData="M6,32 C6,28 58,28 58,32 C58,36 6,36 6,32 Z" />
+    <!-- Creamy White Curd Rice -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10,31 C16,20 28,18 32,18 C38,18 50,22 54,31 Z" />
+    <!-- Black Mustard Seeds -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M22,25 A1.2,1.2 0 1,1 22,25.01 Z M30,22 A1.2,1.2 0 1,1 30,22.01 Z M38,26 A1.2,1.2 0 1,1 38,26.01 Z M28,29 A1.2,1.2 0 1,1 28,29.01 Z M44,24 A1.2,1.2 0 1,1 44,24.01 Z" />
+    <!-- Curry Leaves -->
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M24,22 C22,19 26,18 28,20 C27,22 25,23 24,22 Z M35,26 C34,24 37,23 39,25 C38,27 36,27 35,26 Z" />
+    <!-- Pomegranate Ruby Arils -->
+    <path
+        android:fillColor="#E11D48"
+        android:pathData="M26,26 A2,2 0 1,1 26,26.01 Z M34,20 A2,2 0 1,1 34,20.01 Z M42,28 A2,2 0 1,1 42,28.01 Z" />
+</vector>

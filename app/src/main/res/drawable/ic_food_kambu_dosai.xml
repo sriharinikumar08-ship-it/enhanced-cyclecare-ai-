@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Leaf/Plate -->
+    <path
+        android:fillColor="#ECFDF5"
+        android:strokeColor="#86EFAC"
+        android:strokeWidth="2"
+        android:pathData="M6,38 C6,50 18,56 32,56 C46,56 58,50 58,38 C58,28 46,22 32,22 C18,22 6,28 6,38 Z" />
+    <!-- Kambu (Pearl Millet) Brown-Golden Folded Dosa -->
+    <path
+        android:fillColor="#A16207"
+        android:strokeColor="#713F12"
+        android:strokeWidth="1.5"
+        android:pathData="M11,42 L48,26 L53,42 C46,48 22,50 11,42 Z" />
+    <path
+        android:fillColor="#CA8A04"
+        android:pathData="M14,41 L46,28 L49,38 C38,44 22,45 14,41 Z" />
+    <!-- Millet Speckles -->
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M24,39 A1,1 0 1,1 24,39.01 Z M32,36 A1,1 0 1,1 32,36.01 Z M40,34 A1,1 0 1,1 40,34.01 Z" />
+    <!-- Coconut Chutney Cup -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#CBD5E1"
+        android:strokeWidth="1.5"
+        android:pathData="M12,24 C12,30 17,33 22,33 C27,33 30,30 30,24 Z" />
+    <!-- Sambar Cup -->
+    <path
+        android:fillColor="#EA580C"
+        android:strokeColor="#C2410C"
+        android:strokeWidth="1.2"
+        android:pathData="M32,19 C32,24 36,27 41,27 C45,27 48,24 48,19 Z" />
+</vector>

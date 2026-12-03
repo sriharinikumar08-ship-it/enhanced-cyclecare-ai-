@@ -1,0 +1,43 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Bowl Base -->
+    <path
+        android:fillColor="#E0F2FE"
+        android:strokeColor="#0284C7"
+        android:strokeWidth="2.5"
+        android:pathData="M8,30 C8,48 20,56 32,56 C44,56 56,48 56,30 Z" />
+    <!-- Bowl Rim -->
+    <path
+        android:fillColor="#BAE6FD"
+        android:strokeColor="#0284C7"
+        android:strokeWidth="2"
+        android:pathData="M6,30 C6,26 58,26 58,30 C58,34 6,34 6,30 Z" />
+    <!-- Rich Golden Dal Stew -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M10,29 C14,18 26,16 32,16 C40,16 50,20 54,29 Z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M14,29 C20,22 30,20 36,20 C44,20 48,24 50,29 Z" />
+    <!-- Fresh Vibrant Spinach Leaves -->
+    <path
+        android:fillColor="#16A34A"
+        android:strokeColor="#15803D"
+        android:strokeWidth="1"
+        android:pathData="M20,24 C18,18 24,14 28,18 C30,22 24,26 20,24 Z" />
+    <path
+        android:fillColor="#22C55E"
+        android:strokeColor="#16A34A"
+        android:strokeWidth="1"
+        android:pathData="M34,22 C32,16 38,12 42,16 C44,20 38,24 34,22 Z" />
+    <path
+        android:fillColor="#15803D"
+        android:pathData="M26,26 C24,22 28,20 31,23 C32,25 28,28 26,26 Z" />
+    <!-- Cumin Seeds / Tempering -->
+    <path
+        android:fillColor="#78350F"
+        android:pathData="M22,28 L25,29 M38,26 L41,27 M30,24 L33,24 M44,22 L46,24" />
+</vector>

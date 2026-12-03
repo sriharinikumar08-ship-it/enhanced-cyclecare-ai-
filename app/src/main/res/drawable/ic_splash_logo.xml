@@ -4,34 +4,74 @@
     android:viewportWidth="120"
     android:viewportHeight="120">
 
-    <!-- Top Petal (Purple) -->
+    <!-- Minimal Open Cycle Arc (Rose-Pink Line Art) -->
     <path
-        android:fillColor="#7043A1"
-        android:pathData="M 60,60 C 42,45 42,20 60,15 C 78,20 78,45 60,60 Z" />
+        android:fillColor="#00000000"
+        android:strokeColor="#D15F95"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M 81.6,19.4 A 46,46 0 1,1 38.4,19.4" />
 
-    <!-- Bottom Petal (Purple) -->
+    <!-- Subtle Cycle Phase Dot at Crown (Soft Baby-Pink + Rose-Pink) -->
     <path
-        android:fillColor="#7043A1"
-        android:pathData="M 60,60 C 42,75 42,100 60,105 C 78,100 78,75 60,60 Z" />
+        android:fillColor="#EFA6C8"
+        android:strokeColor="#D15F95"
+        android:strokeWidth="1.8"
+        android:pathData="M 60,14 m -3.4,0 a 3.4,3.4 0 1,0 6.8,0 a 3.4,3.4 0 1,0 -6.8,0" />
 
-    <!-- Left Petal (Magenta/Rose) -->
+    <!-- Back-Left Bloom Petal (Soft Baby-Pink Details) -->
     <path
-        android:fillColor="#B85273"
-        android:pathData="M 60,60 C 45,42 20,42 15,60 C 20,78 45,78 60,60 Z" />
+        android:fillColor="#FCE3EF"
+        android:strokeColor="#E88EB7"
+        android:strokeWidth="2.0"
+        android:strokeLineJoin="round"
+        android:pathData="M 56,77 C 44,67 39,51 42,40 C 49,44 54,54 57,68 Z" />
 
-    <!-- Right Petal (Teal) -->
+    <!-- Back-Right Bloom Petal (Soft Baby-Pink Details) -->
     <path
-        android:fillColor="#268A88"
-        android:pathData="M 60,60 C 75,42 100,42 105,60 C 100,78 75,78 60,60 Z" />
+        android:fillColor="#FCE3EF"
+        android:strokeColor="#E88EB7"
+        android:strokeWidth="2.0"
+        android:strokeLineJoin="round"
+        android:pathData="M 64,77 C 76,67 81,51 78,40 C 71,44 66,54 63,68 Z" />
 
-    <!-- Outer Center Circle (White) -->
+    <!-- Side-Left Petal (Rose-Pink Line Art) -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M 60,60 m -10,0 a 10,10 0 1,0 20,0 a 10,10 0 1,0 -20,0" />
+        android:fillColor="#FFF2F7"
+        android:strokeColor="#D15F95"
+        android:strokeWidth="2.8"
+        android:strokeLineJoin="round"
+        android:pathData="M 60,82 C 41,81 28,68 30,51 C 41,53 52,62 60,78 Z" />
 
-    <!-- Inner Center Circle (Purple Dot) -->
+    <!-- Side-Right Petal (Rose-Pink Line Art) -->
     <path
-        android:fillColor="#7043A1"
-        android:pathData="M 60,60 m -4,0 a 4,4 0 1,0 8,0 a 4,4 0 1,0 -8,0" />
+        android:fillColor="#FFF2F7"
+        android:strokeColor="#D15F95"
+        android:strokeWidth="2.8"
+        android:strokeLineJoin="round"
+        android:pathData="M 60,82 C 79,81 92,68 90,51 C 79,53 68,62 60,78 Z" />
+
+    <!-- Center Bloom Petal (Rose-Pink Line Art + Soft Baby-Pink Fill) -->
+    <path
+        android:fillColor="#FDE6F0"
+        android:strokeColor="#D15F95"
+        android:strokeWidth="3.0"
+        android:strokeLineJoin="round"
+        android:pathData="M 60,82 C 46,68 46,46 60,33 C 74,46 74,68 60,82 Z" />
+
+    <!-- Minimal Center Heart Detail (Soft Baby-Pink Pearl) -->
+    <path
+        android:fillColor="#EFA6C8"
+        android:strokeColor="#D15F95"
+        android:strokeWidth="1.6"
+        android:pathData="M 60,62 m -3.6,0 a 3.6,3.6 0 1,0 7.2,0 a 3.6,3.6 0 1,0 -7.2,0" />
+
+    <!-- Subtle Soft Baby-Pink Stem Cradle -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#EFA6C8"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M 49,88 Q 60,92 71,88" />
 
 </vector>

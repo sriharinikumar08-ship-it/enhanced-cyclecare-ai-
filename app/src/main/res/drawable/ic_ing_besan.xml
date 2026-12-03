@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Chickpea / Besan Flour Scoop -->
+    <path
+        android:fillColor="#FBBF24"
+        android:strokeColor="#D97706"
+        android:strokeWidth="1.5"
+        android:pathData="M6,20 C6,26 12,28 16,28 C20,28 26,26 26,20 L24,14 H8 Z" />
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M8,14 C10,10 22,10 24,14 Z" />
+</vector>

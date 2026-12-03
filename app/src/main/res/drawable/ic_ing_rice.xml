@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Rice / Poha Grains -->
+    <path
+        android:fillColor="#FDE68A"
+        android:strokeColor="#CA8A04"
+        android:strokeWidth="1.2"
+        android:pathData="M16,6 C13,9 13,15 16,18 C19,15 19,9 16,6 Z" />
+    <path
+        android:fillColor="#FEF08A"
+        android:strokeColor="#CA8A04"
+        android:strokeWidth="1.2"
+        android:pathData="M10,14 C8,17 9,23 12,25 C14,22 13,16 10,14 Z" />
+    <path
+        android:fillColor="#FEF08A"
+        android:strokeColor="#CA8A04"
+        android:strokeWidth="1.2"
+        android:pathData="M22,14 C24,17 23,23 20,25 C18,22 19,16 22,14 Z" />
+</vector>
